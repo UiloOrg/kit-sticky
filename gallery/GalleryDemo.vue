@@ -3,34 +3,90 @@ import { USticky } from '@uilo/kit-sticky';
 </script>
 
 <template>
-  <div class="demo-gallery">
-    <div class="demo-scroll">
-      <USticky :offset-top="0">
-        <div class="demo-header">吸顶</div>
-      </USticky>
-      <div class="demo-body">
-        <p v-for="index in 8" :key="index">内容 {{ index }}</p>
-      </div>
+  <div class="gallery-demo">
+    <div class="wide">
+      <USticky :offset-top="0"><div class="bar">吸顶内容</div></USticky>
     </div>
   </div>
 </template>
 
 <style scoped>
-.demo-scroll {
-  width: 320px;
-  height: 180px;
-  overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+.gallery-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
 }
 
-.demo-header {
-  padding: var(--uilo-space-2);
-  background: var(--uilo-color-bg-subtle);
+.gallery-demo > * {
+  flex-shrink: 0;
 }
 
-.demo-body p {
-  margin: 0;
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
   padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
+}
+
+.wide {
+  width: 100%;
+}
+
+.caption {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.block__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-1);
+  padding: var(--uilo-space-2);
+}
+
+.block__lines i {
+  height: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.block__lines i:last-child {
+  width: 60%;
 }
 </style>

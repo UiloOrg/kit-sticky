@@ -110,7 +110,7 @@ defineExpose({ stuck, contentRef });
 }
 
 .u-sticky__content {
-  background: var(--uilo-color-surface-primary, var(--uilo-color-bg-subtle));
+  background: var(--uilo-color-bg-surface, var(--uilo-color-bg-subtle));
 }
 
 .u-sticky__content.is-stuck {
