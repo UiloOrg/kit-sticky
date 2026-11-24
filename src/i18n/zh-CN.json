@@ -1,0 +1,8 @@
+{
+  "examples.BasicDemo": "滚动容器内吸顶",
+  "examples.OffsetsDemo": "偏移与层级",
+  "examples.StatesDemo": "吸附状态反馈",
+  "examples.StackDemo": "粘性与内容交错",
+  "examples.FixedDemo": "fixed 兼容模式",
+  "examples.TargetDemo": "指定滚动容器"
+}

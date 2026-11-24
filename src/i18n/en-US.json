@@ -7,5 +7,10 @@
   "props.target": "Scroll container selector or element; defaults to the viewport.",
   "events.change": "Emitted when the stuck state changes.",
   "slots.default": "Content.",
-  "examples.BasicDemo": "Sticky inside a scroll container"
+  "examples.BasicDemo": "Sticky inside a scroll container",
+  "examples.OffsetsDemo": "Offset and stacking",
+  "examples.StatesDemo": "Stuck state feedback",
+  "examples.StackDemo": "Alternating sticky blocks",
+  "examples.FixedDemo": "Fixed mode fallback",
+  "examples.TargetDemo": "Scroll target"
 }
