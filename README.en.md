@@ -1,22 +1,19 @@
 # USticky Sticky
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-sticky/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Sticky container based on CSS sticky and IntersectionObserver with offset, z-index, scroll container and state events.
 
 - Category：Layout
 - Since：0.1.0
+- Repository：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-sticky
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-sticky/style.css';
 ```
 
 ## Usage
@@ -68,16 +65,26 @@ import { USticky } from '@uilo/kit-sticky';
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Sticky inside a scroll container
+- `StatesDemo.en-US.vue`: Stuck state feedback
+- `OffsetsDemo.en-US.vue`: Offset and stacking
+- `StackDemo.en-US.vue`: Alternating sticky blocks
+- `TargetDemo.en-US.vue`: Scroll target
+- `FixedDemo.en-US.vue`: Fixed mode fallback
+
 ## API
 
 ### Props
 
-| Prop         | Type      | Default      | Description                 |
-| ------------ | --------- | ------------ | --------------------------- |
-| `offsetTop?` | `number   | string`      | `0`                         | Offset from the top (numbers are px).                           |
-| `zIndex?`    | `number`  | `—`          | Stacking order when stuck.  |
-| `disabled?`  | `boolean` | `false`      | Whether sticky is disabled. |
-| `target?`    | `string   | HTMLElement` | `—`                         | Scroll container selector or element; defaults to the viewport. |
+| Prop         | Type                    | Default  | Description                                                                                                                                                                                                               |
+| ------------ | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `offsetTop?` | `number \| string`      | `0`      | Offset from the top (numbers are px).                                                                                                                                                                                     |
+| `zIndex?`    | `number`                | `—`      | Stacking order when stuck.                                                                                                                                                                                                |
+| `disabled?`  | `boolean`               | `false`  | Whether sticky is disabled.                                                                                                                                                                                               |
+| `target?`    | `string \| HTMLElement` | `—`      | Scroll container selector or element; defaults to the viewport.                                                                                                                                                           |
+| `mode?`      | `StickyMode`            | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force either mode. With fixed, viewport targets pin to the viewport and scroll-container targets follow the container's visible area via transform. |
 
 ### Events
 
@@ -85,12 +92,25 @@ import { USticky } from '@uilo/kit-sticky';
 | -------- | ------------------ | ------------------------------------- |
 | `change` | `[stuck: boolean]` | Emitted when the stuck state changes. |
 
+### Exposed API
+
+| Method       | Type                  | Description              |
+| ------------ | --------------------- | ------------------------ |
+| `stuck`      | `boolean`             | Whether currently stuck. |
+| `contentRef` | `HTMLElement \| null` | Content element.         |
+
 ### Slots
 
-| Slot      | Description |
-| --------- | ----------- |
-| `default` | Content.    |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Content.    |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Sticky inside a scroll container
+#### `StickyMode`
+
+吸顶实现方式。
+
+```ts
+'auto' | 'sticky' | 'fixed';
+```
