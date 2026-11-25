@@ -1,22 +1,22 @@
-# USticky 吸顶
+# USticky Sticky
 
-简体中文 | [English](https://github.com/UiloOrg/kit-sticky/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-sticky/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-基于 CSS sticky 与 IntersectionObserver 的吸顶容器，支持偏移、层级、滚动容器与状态事件。
+Sticky container based on CSS sticky and IntersectionObserver with offset, z-index, scroll container and state events.
 
-- 分类：布局
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
+- Category：Layout
+- Since：0.1.0
+- Repository：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-sticky
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -27,10 +27,12 @@ import { USticky } from '@uilo/kit-sticky';
   <div class="demo-sticky">
     <div class="demo-scroll">
       <USticky :offset-top="0">
-        <div class="demo-header">吸顶标题</div>
+        <div class="demo-header">Sticky header</div>
       </USticky>
       <div class="demo-body">
-        <p v-for="index in 12" :key="index">内容第 {{ index }} 行，向下滚动查看吸顶效果。</p>
+        <p v-for="index in 12" :key="index">
+          Row {{ index }} — scroll down to see the sticky header.
+        </p>
       </div>
     </div>
   </div>
@@ -63,47 +65,47 @@ import { USticky } from '@uilo/kit-sticky';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：滚动容器内吸顶
-- `StatesDemo.vue`：吸附状态反馈
-- `OffsetsDemo.vue`：偏移与层级
-- `StackDemo.vue`：粘性与内容交错
-- `TargetDemo.vue`：指定滚动容器
-- `FixedDemo.vue`：fixed 兼容模式
+- `BasicDemo.en-US.vue`: Sticky inside a scroll container
+- `StatesDemo.en-US.vue`: Stuck state feedback
+- `OffsetsDemo.en-US.vue`: Offset and stacking
+- `StackDemo.en-US.vue`: Alternating sticky blocks
+- `TargetDemo.en-US.vue`: Scroll target
+- `FixedDemo.en-US.vue`: Fixed mode fallback
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型                    | 默认值   | 说明                                                                                                                                                                           |
-| ------------ | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `offsetTop?` | `number \| string`      | `0`      | 吸顶时距顶部的距离（数字按 px 处理）。                                                                                                                                         |
-| `zIndex?`    | `number`                | `—`      | 吸顶层级。                                                                                                                                                                     |
-| `disabled?`  | `boolean`               | `false`  | 是否禁用吸顶。                                                                                                                                                                 |
-| `target?`    | `string \| HTMLElement` | `—`      | 滚动容器选择器或元素；默认使用视口。                                                                                                                                           |
-| `mode?`      | `StickyMode`            | `'auto'` | 吸顶实现方式：自动优先 CSS sticky，不支持时降级为 fixed；也可强制 CSS 或 fixed。 fixed 相对视口定位：目标为页面时直接钉在视口；目标为滚动容器时通过 transform 跟随容器可视区。 |
+| Prop         | Type                    | Default  | Description                                                                                                                                                                                                               |
+| ------------ | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `offsetTop?` | `number \| string`      | `0`      | Offset from the top (numbers are px).                                                                                                                                                                                     |
+| `zIndex?`    | `number`                | `—`      | Stacking order when stuck.                                                                                                                                                                                                |
+| `disabled?`  | `boolean`               | `false`  | Whether sticky is disabled.                                                                                                                                                                                               |
+| `target?`    | `string \| HTMLElement` | `—`      | Scroll container selector or element; defaults to the viewport.                                                                                                                                                           |
+| `mode?`      | `StickyMode`            | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force either mode. With fixed, viewport targets pin to the viewport and scroll-container targets follow the container's visible area via transform. |
 
-### 事件
+### Events
 
-| 事件     | 参数               | 说明           |
-| -------- | ------------------ | -------------- |
-| `change` | `[stuck: boolean]` | 吸附状态变化。 |
+| Event    | Payload            | Description                           |
+| -------- | ------------------ | ------------------------------------- |
+| `change` | `[stuck: boolean]` | Emitted when the stuck state changes. |
 
-### 实例方法
+### Exposed API
 
-| 方法         | 类型                  | 说明           |
-| ------------ | --------------------- | -------------- |
-| `stuck`      | `boolean`             | 当前是否吸附。 |
-| `contentRef` | `HTMLElement \| null` | 内容元素。     |
+| Method       | Type                  | Description              |
+| ------------ | --------------------- | ------------------------ |
+| `stuck`      | `boolean`             | Whether currently stuck. |
+| `contentRef` | `HTMLElement \| null` | Content element.         |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明   |
-| --------- | ---- | ------ |
-| `default` | —    | 内容。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Content.    |
 
-### 类型定义
+### Type definitions
 
 #### `StickyMode`
 
