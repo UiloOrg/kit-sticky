@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-sticky",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 前端布局 USticky 吸顶",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,9 @@
       "StackDemo",
       "TargetDemo",
       "FixedDemo"
-    ]
+    ],
+    "name": "USticky",
+    "since": "0.1.0"
   },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",

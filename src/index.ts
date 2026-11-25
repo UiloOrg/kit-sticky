@@ -5,4 +5,4 @@ export type {
   Props as StickyProps,
   Slots as StickySlots,
   StickyMode,
-} from './sticky.types';
+} from './USticky.vue';
