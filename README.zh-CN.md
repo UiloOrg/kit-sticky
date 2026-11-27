@@ -9,6 +9,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
+- 文档：[uilo.dev/zh-CN/components/sticky](https://uilo.dev/zh-CN/components/sticky)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-sticky
 ```
 
 ## 使用
+
+```ts
+import { USticky } from '@uilo/kit-sticky';
+```
+
+## 示例
+
+### 滚动容器内吸顶
 
 ```vue
 <script setup lang="ts">
@@ -63,14 +72,316 @@ import { USticky } from '@uilo/kit-sticky';
 </style>
 ```
 
-## 示例
+### 吸附状态反馈
 
-- `BasicDemo.vue`：滚动容器内吸顶
-- `StatesDemo.vue`：吸附状态反馈
-- `OffsetsDemo.vue`：偏移与层级
-- `StackDemo.vue`：粘性与内容交错
-- `TargetDemo.vue`：指定滚动容器
-- `FixedDemo.vue`：fixed 兼容模式
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { USticky } from '@uilo/kit-sticky';
+
+const stuck = ref(false);
+</script>
+
+<template>
+  <div class="demo-sticky">
+    <div class="demo-scroll">
+      <USticky :offset-top="0" @change="(value) => (stuck = value)">
+        <div class="demo-header" :class="{ 'is-stuck': stuck }">
+          <span>吸顶标题</span>
+          <span class="demo-state" :class="{ 'is-stuck': stuck }">
+            {{ stuck ? '已吸附' : '未吸附' }}
+          </span>
+        </div>
+      </USticky>
+      <div class="demo-body">
+        <p v-for="index in 14" :key="index">
+          内容第 {{ index }} 行，吸附状态变化会实时显示在标题内。
+        </p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.demo-sticky {
+  width: 360px;
+}
+
+.demo-scroll {
+  height: 220px;
+  overflow: auto;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+  transition: background-color 0.2s ease;
+}
+
+.demo-header.is-stuck {
+  background: var(--uilo-color-brand-100);
+}
+
+.demo-state {
+  padding: 0 var(--uilo-space-2);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-state.is-stuck {
+  background: var(--uilo-color-brand-700);
+  color: var(--uilo-color-text-inverse);
+}
+
+.demo-body p {
+  margin: 0;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 偏移与层级
+
+```vue
+<script setup lang="ts">
+import { USticky } from '@uilo/kit-sticky';
+</script>
+
+<template>
+  <div class="demo-sticky">
+    <div class="demo-scroll">
+      <USticky :offset-top="16" :z-index="5">
+        <div class="demo-header">吸顶并留出 16px 偏移</div>
+      </USticky>
+      <div class="demo-body">
+        <p v-for="index in 14" :key="index">
+          内容第 {{ index }} 行，标题吸附后与容器顶部保持距离。
+        </p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.demo-sticky {
+  width: 360px;
+}
+
+.demo-scroll {
+  height: 220px;
+  overflow: auto;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-header {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-sm);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.demo-body p {
+  margin: 0;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 粘性与内容交错
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+
+import { USticky } from '@uilo/kit-sticky';
+
+const stickyA = ref<InstanceType<typeof USticky> | null>(null);
+const stuckA = ref(false);
+const stuckC = ref(false);
+const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
+</script>
+
+<template>
+  <div class="demo-sticky">
+    <div class="demo-scroll">
+      <USticky ref="stickyA" :offset-top="0" @change="(value) => (stuckA = value)">
+        <div class="demo-header" :class="{ 'is-stuck': stuckA }">粘性 A</div>
+      </USticky>
+      <p v-for="index in 10" :key="`a-${index}`">非粘性内容 A{{ index }}</p>
+      <USticky :offset-top="offsetC" @change="(value) => (stuckC = value)">
+        <div class="demo-header" :class="{ 'is-stuck': stuckC }">粘性 C</div>
+      </USticky>
+      <p v-for="index in 10" :key="`c-${index}`">非粘性内容 C{{ index }}</p>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.demo-sticky {
+  width: 360px;
+}
+
+.demo-scroll {
+  height: 220px;
+  overflow: auto;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-scroll p {
+  margin: 0;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-header {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+  transition: background-color 0.2s ease;
+}
+
+.demo-header.is-stuck {
+  background: var(--uilo-color-brand-100);
+}
+</style>
+```
+
+### 指定滚动容器
+
+```vue
+<script setup lang="ts">
+import { USticky } from '@uilo/kit-sticky';
+
+const sections = [
+  { id: 'sticky-target-a', title: '第一组标题' },
+  { id: 'sticky-target-b', title: '第二组标题' },
+  { id: 'sticky-target-c', title: '第三组标题' },
+];
+</script>
+
+<template>
+  <div class="demo-sticky">
+    <div id="demo-sticky-scroll" class="demo-scroll">
+      <section v-for="section in sections" :key="section.id" class="demo-section">
+        <USticky :target="'#demo-sticky-scroll'" :offset-top="0">
+          <div class="demo-header">{{ section.title }}</div>
+        </USticky>
+        <p v-for="index in 10" :key="`${section.id}-${index}`">
+          {{ section.title }}内容 {{ index }} 行，滚动时各组标题依次吸附。
+        </p>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.demo-sticky {
+  width: 360px;
+}
+
+.demo-scroll {
+  height: 260px;
+  overflow: auto;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-section {
+  padding-bottom: var(--uilo-space-3);
+}
+
+.demo-header {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.demo-section p {
+  margin: 0;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### fixed 兼容模式
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+
+import { USticky } from '@uilo/kit-sticky';
+
+const stickyA = ref<InstanceType<typeof USticky> | null>(null);
+const stuckA = ref(false);
+const stuckC = ref(false);
+const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
+</script>
+
+<template>
+  <div class="demo-sticky">
+    <div class="demo-scroll">
+      <USticky ref="stickyA" mode="fixed" :offset-top="0" @change="(value) => (stuckA = value)">
+        <div class="demo-header" :class="{ 'is-stuck': stuckA }">粘性 A(fixed)</div>
+      </USticky>
+      <p v-for="index in 10" :key="`a-${index}`">非粘性内容 A{{ index }}</p>
+      <USticky mode="fixed" :offset-top="offsetC" @change="(value) => (stuckC = value)">
+        <div class="demo-header" :class="{ 'is-stuck': stuckC }">粘性 C(fixed)</div>
+      </USticky>
+      <p v-for="index in 10" :key="`c-${index}`">非粘性内容 C{{ index }}</p>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.demo-sticky {
+  width: 360px;
+}
+
+.demo-scroll {
+  height: 220px;
+  overflow: auto;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-scroll p {
+  margin: 0;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-header {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+  transition: background-color 0.2s ease;
+}
+
+.demo-header.is-stuck {
+  background: var(--uilo-color-brand-100);
+}
+</style>
+```
 
 ## API
 

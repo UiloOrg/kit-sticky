@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 吸顶实现方式。 */
+/**
+ * 吸顶实现方式。
+ * @en Sticky implementation mode.
+ */
 export type StickyMode = 'auto' | 'sticky' | 'fixed';
 
 /** 吸顶属性。
