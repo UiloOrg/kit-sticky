@@ -25,6 +25,14 @@ describe('USticky', () => {
     expect(wrapper.find('.u-sticky__content').attributes('style')).toBeUndefined();
   });
 
+  it('强制 sticky 模式不降级为 fixed', () => {
+    vi.stubGlobal('CSS', { supports: () => false });
+    const wrapper = mount(USticky, { props: { mode: 'sticky', offsetTop: 8 } });
+    const style = wrapper.find('.u-sticky__content').attributes('style');
+    expect(style).toContain('position: sticky');
+    expect(style).toContain('top: 8px');
+  });
+
   it('不支持 sticky 或强制 fixed 时使用 fixed 兼容模式', async () => {
     vi.stubGlobal('CSS', { supports: () => false });
     const host = document.createElement('div');

@@ -5,6 +5,7 @@
   "props.zIndex": "Stacking order when stuck.",
   "props.disabled": "Whether sticky is disabled.",
   "props.target": "Scroll container selector or element; defaults to the viewport.",
+  "props.mode": "Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force sticky or fixed.",
   "events.change": "Emitted when the stuck state changes.",
   "slots.default": "Content.",
   "examples.BasicDemo": "Sticky inside a scroll container",
