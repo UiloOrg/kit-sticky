@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as USticky } from './USticky.vue';
 export type {
   Emits as StickyEmits,

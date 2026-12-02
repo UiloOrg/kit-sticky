@@ -66,14 +66,16 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   offsetTop: 0,
   disabled: false,
   mode: 'auto',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('USticky', rawProps);
 defineSlots<Slots>();
 
 const sentinelRef = ref<HTMLElement | null>(null);
