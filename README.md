@@ -389,13 +389,13 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 ### Props
 
-| Prop         | Type                    | Default  | Description                                                                                                                                                                                                               |
-| ------------ | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `offsetTop?` | `number \| string`      | `0`      | Offset from the top (numbers are px).                                                                                                                                                                                     |
-| `zIndex?`    | `number`                | `—`      | Stacking order when stuck.                                                                                                                                                                                                |
-| `disabled?`  | `boolean`               | `false`  | Whether sticky is disabled.                                                                                                                                                                                               |
-| `target?`    | `string \| HTMLElement` | `—`      | Scroll container selector or element; defaults to the viewport.                                                                                                                                                           |
-| `mode?`      | `StickyMode`            | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force either mode. With fixed, viewport targets pin to the viewport and scroll-container targets follow the container's visible area via transform. |
+| Prop         | Type                    | Default  | Description                                                                                  |
+| ------------ | ----------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `offsetTop?` | `number \| string`      | `0`      | Offset from the top (numbers are px).                                                        |
+| `zIndex?`    | `number`                | `—`      | Stacking order when stuck.                                                                   |
+| `disabled?`  | `boolean`               | `false`  | Whether sticky is disabled.                                                                  |
+| `target?`    | `string \| HTMLElement` | `—`      | Scroll container selector or element; defaults to the viewport.                              |
+| `mode?`      | `StickyMode`            | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force sticky or fixed. |
 
 ### Events
 
