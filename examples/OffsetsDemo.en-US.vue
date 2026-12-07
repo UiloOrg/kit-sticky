@@ -19,13 +19,13 @@ import { USticky } from '@uilo/kit-sticky';
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -33,7 +33,7 @@ import { USticky } from '@uilo/kit-sticky';
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
   box-shadow: var(--uilo-shadow-sm);
 }

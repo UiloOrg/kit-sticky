@@ -47,7 +47,7 @@ import { USticky } from '@uilo/kit-sticky';
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
@@ -105,7 +105,7 @@ const stuck = ref(false);
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
@@ -175,7 +175,7 @@ import { USticky } from '@uilo/kit-sticky';
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
@@ -233,7 +233,7 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
@@ -293,7 +293,7 @@ const sections = [
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
@@ -353,7 +353,7 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 <style scoped>
 .demo-sticky {
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-scroll {
