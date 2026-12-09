@@ -67,10 +67,13 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   offsetTop: 0,
+  zIndex: undefined,
+  target: undefined,
   disabled: false,
   mode: 'auto',
 });
@@ -94,9 +97,10 @@ const useFallback = computed(
   () => props.mode === 'fixed' || (props.mode === 'auto' && !supportsSticky),
 );
 
-const offset = computed(() =>
-  typeof props.offsetTop === 'number' ? `${props.offsetTop}px` : props.offsetTop,
-);
+const offset = computed(() => {
+  const base = typeof props.offsetTop === 'number' ? px(props.offsetTop) : props.offsetTop;
+  return `calc(${base} + var(--uilo-safe-area-top))`;
+});
 
 const contentStyle = computed(() => {
   if (props.disabled) return undefined;
@@ -321,6 +325,8 @@ const startWatching = (): void => {
   watchedRoot?.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('resize', handleResize);
+  window.visualViewport?.addEventListener('resize', handleResize);
+  window.visualViewport?.addEventListener('scroll', handleScroll, { passive: true });
   syncStuck();
   scheduleRadius();
 };
@@ -332,6 +338,8 @@ const stopWatching = (): void => {
   }
   window.removeEventListener('scroll', handleScroll);
   window.removeEventListener('resize', handleResize);
+  window.visualViewport?.removeEventListener('resize', handleResize);
+  window.visualViewport?.removeEventListener('scroll', handleScroll);
 };
 
 watch(

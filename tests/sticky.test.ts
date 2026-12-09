@@ -15,7 +15,7 @@ describe('USticky', () => {
     });
     const content = wrapper.find('.u-sticky__content');
     expect(content.attributes('style')).toContain('position: sticky');
-    expect(content.attributes('style')).toContain('top: 12px');
+    expect(content.attributes('style')).toContain('top: calc(calc(12 * var(--uilo-unit))');
     expect(content.attributes('style')).toContain('z-index: 5');
     expect(content.text()).toBe('内容');
   });
@@ -30,7 +30,7 @@ describe('USticky', () => {
     const wrapper = mount(USticky, { props: { mode: 'sticky', offsetTop: 8 } });
     const style = wrapper.find('.u-sticky__content').attributes('style');
     expect(style).toContain('position: sticky');
-    expect(style).toContain('top: 8px');
+    expect(style).toContain('top: calc(calc(8 * var(--uilo-unit))');
   });
 
   it('不支持 sticky 或强制 fixed 时使用 fixed 兼容模式', async () => {

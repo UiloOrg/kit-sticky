@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # USticky 吸顶
 
 [English](https://github.com/UiloOrg/kit-sticky/blob/main/README.md) | 简体中文
@@ -47,13 +54,13 @@ import { USticky } from '@uilo/kit-sticky';
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -61,7 +68,7 @@ import { USticky } from '@uilo/kit-sticky';
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .demo-body p {
@@ -105,13 +112,13 @@ const stuck = ref(false);
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -122,7 +129,7 @@ const stuck = ref(false);
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
   transition: background-color 0.2s ease;
 }
 
@@ -175,13 +182,13 @@ import { USticky } from '@uilo/kit-sticky';
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -189,7 +196,7 @@ import { USticky } from '@uilo/kit-sticky';
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
   box-shadow: var(--uilo-shadow-sm);
 }
@@ -233,13 +240,13 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -253,7 +260,7 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
   transition: background-color 0.2s ease;
 }
 
@@ -293,13 +300,13 @@ const sections = [
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 260px;
+  height: calc(260 * var(--uilo-unit));
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -311,7 +318,7 @@ const sections = [
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .demo-section p {
@@ -353,13 +360,13 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 <style scoped>
 .demo-sticky {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-scroll {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -373,7 +380,7 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
   padding: var(--uilo-space-2) var(--uilo-space-3);
   font-weight: var(--uilo-font-weight-medium);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
   transition: background-color 0.2s ease;
 }
 
