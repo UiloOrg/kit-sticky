@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-sticky/blob/main/README.
 
 Sticky container based on CSS sticky and IntersectionObserver with offset, z-index, scroll container and state events.
 
-- Category：Layout
-- Since：0.1.0
-- Repository：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
-- Documentation：[uilo.dev/components/sticky](https://uilo.dev/components/sticky)
+- Category: Layout
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
+- Documentation: [uiloorg.github.io/kit/components/sticky](https://uiloorg.github.io/kit/components/sticky)
 
 ## Install
 

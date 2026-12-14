@@ -16,7 +16,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
-- 文档：[uilo.dev/zh-CN/components/sticky](https://uilo.dev/zh-CN/components/sticky)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/sticky](https://uiloorg.github.io/kit/zh-CN/components/sticky)
 
 ## 安装
 

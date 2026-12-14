@@ -1,0 +1,29 @@
+import { defineUiloConfig } from '@uilo/config/docs';
+
+export default defineUiloConfig({
+  docs: {
+    package: {
+      kind: 'component',
+      name: 'USticky',
+      slug: 'sticky',
+      siteId: 'kit',
+      sitePath: 'components/sticky',
+      category: { 'zh-CN': '布局', 'en-US': 'Layout' },
+      since: '0.1.0',
+      examplesOrder: [
+        'BasicDemo',
+        'StatesDemo',
+        'OffsetsDemo',
+        'StackDemo',
+        'TargetDemo',
+        'FixedDemo',
+      ],
+      readmeBanner: {
+        light: './assets/uilo-kit-lockup.svg',
+        dark: './assets/uilo-kit-lockup-dark.svg',
+        alt: 'Uilo Kit',
+        width: 168,
+      },
+    },
+  },
+});
