@@ -15,24 +15,6 @@
   "files": [
     "dist"
   ],
-  "uilo": {
-    "examplesOrder": [
-      "BasicDemo",
-      "StatesDemo",
-      "OffsetsDemo",
-      "StackDemo",
-      "TargetDemo",
-      "FixedDemo"
-    ],
-    "name": "USticky",
-    "since": "0.1.0",
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
-  },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",
     "typecheck": "vue-tsc --noEmit",
