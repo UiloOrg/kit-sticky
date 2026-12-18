@@ -1,7 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { h } from 'vue';
 
-import USticky from '../src/USticky.vue';
+import { USticky } from '../src';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -337,5 +338,150 @@ describe('吸附线与圆角贴合规则', () => {
     host.scrollTop = 330;
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(state()).toBe(true);
+  });
+});
+
+describe('USticky 视口与圆角边界', () => {
+  it('视口 fixed 模式按视口定位并响应窗口 resize', async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;top:0;left:0;width:200px;height:100px;overflow:visible;';
+    document.body.appendChild(host);
+    const wrapper = mount(USticky, {
+      props: { mode: 'fixed', offsetTop: '8px', zIndex: 7 },
+      slots: { default: () => h('div', { style: 'height: 20px;' }, '标题') },
+      attachTo: host,
+    });
+    try {
+      await vi.waitFor(() => {
+        const content = wrapper.find('.u-sticky__content').element as HTMLElement;
+        expect(content.classList.contains('is-stuck')).toBe(true);
+        expect(content.style.position).toBe('fixed');
+      });
+      const content = wrapper.find('.u-sticky__content').element as HTMLElement;
+      expect(content.style.top).toContain('8px');
+      expect(content.style.zIndex).toBe('7');
+      expect(wrapper.emitted('change')?.[0]).toEqual([true]);
+
+      window.dispatchEvent(new Event('resize'));
+      expect(content.style.position).toBe('fixed');
+    } finally {
+      wrapper.unmount();
+      host.remove();
+    }
+  });
+
+  it('fixed 跟随容器且内容铺满高度时四角使用容器圆角', async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'height:200px;overflow:auto;border-radius:8px;width:200px;';
+    const point = document.createElement('div');
+    const spacer = document.createElement('div');
+    spacer.style.height = '100px';
+    host.appendChild(point);
+    host.appendChild(spacer);
+    document.body.appendChild(host);
+    const wrapper = mount(USticky, {
+      props: { mode: 'fixed', offsetTop: 0 },
+      slots: { default: () => h('div', { style: 'height: 200px;' }, '铺满') },
+      attachTo: point,
+    });
+    try {
+      host.scrollTop = host.scrollHeight;
+      host.dispatchEvent(new Event('scroll'));
+      await vi.waitFor(() => {
+        const content = wrapper.find('.u-sticky__content').element as HTMLElement;
+        expect(content.classList.contains('is-stuck')).toBe(true);
+        expect(content.style.clipPath).toContain('round');
+      });
+      expect((wrapper.find('.u-sticky__content').element as HTMLElement).style.clipPath).toContain(
+        '8px',
+      );
+    } finally {
+      wrapper.unmount();
+      host.remove();
+    }
+  });
+
+  it('fixed 跟随容器时在底部仅使用下圆角', async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'height:200px;overflow:auto;border-radius:8px;width:200px;';
+    const point = document.createElement('div');
+    host.appendChild(point);
+    document.body.appendChild(host);
+    const wrapper = mount(USticky, {
+      props: { mode: 'fixed', offsetTop: 190 },
+      slots: { default: () => h('div', { style: 'height: 20px;' }, '底部') },
+      attachTo: point,
+    });
+    try {
+      await vi.waitFor(() => {
+        const content = wrapper.find('.u-sticky__content').element as HTMLElement;
+        expect(content.classList.contains('is-stuck')).toBe(true);
+        expect(content.style.clipPath).toContain('round');
+      });
+      expect((wrapper.find('.u-sticky__content').element as HTMLElement).style.clipPath).toContain(
+        '8px',
+      );
+    } finally {
+      wrapper.unmount();
+      host.remove();
+    }
+  });
+
+  it('target 选择器指向滚动容器并监听滚动', async () => {
+    const host = document.createElement('div');
+    host.id = `sticky-target-${Math.random().toString(36).slice(2)}`;
+    host.style.cssText = 'height:120px;overflow:auto;width:160px;';
+    const line = document.createElement('div');
+    line.style.cssText = 'height:400px;margin:0;';
+    host.appendChild(line);
+    document.body.appendChild(host);
+    const wrapper = mount(USticky, {
+      props: { target: `#${host.id}`, offsetTop: 0 },
+      slots: { default: () => h('div', { style: 'height: 20px;' }, '标题') },
+      attachTo: host,
+    });
+    try {
+      host.insertBefore(wrapper.element, host.firstChild);
+      host.scrollTop = host.scrollHeight;
+      host.dispatchEvent(new Event('scroll'));
+      await vi.waitFor(() => {
+        expect(wrapper.find('.u-sticky__content').classes()).toContain('is-stuck');
+      });
+      expect(wrapper.emitted('change')?.[0]).toEqual([true]);
+    } finally {
+      wrapper.unmount();
+      host.remove();
+    }
+  });
+
+  it('禁用与恢复会停止并重启滚动监听', async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'height:120px;overflow:auto;width:160px;';
+    const point = document.createElement('div');
+    host.appendChild(point);
+    const line = document.createElement('div');
+    line.style.cssText = 'height:400px;margin:0;';
+    host.appendChild(line);
+    document.body.appendChild(host);
+    const wrapper = mount(USticky, {
+      props: { target: host, offsetTop: 0 },
+      slots: { default: () => h('div', { style: 'height: 20px;' }, '标题') },
+      attachTo: point,
+    });
+    try {
+      await wrapper.setProps({ disabled: true });
+      const content = wrapper.find('.u-sticky__content').element as HTMLElement;
+      expect(content.style.position).toBe('');
+      expect(content.classList.contains('is-stuck')).toBe(false);
+      await wrapper.setProps({ disabled: false });
+      host.scrollTop = host.scrollHeight;
+      host.dispatchEvent(new Event('scroll'));
+      await vi.waitFor(() => {
+        expect(wrapper.find('.u-sticky__content').classes()).toContain('is-stuck');
+      });
+    } finally {
+      wrapper.unmount();
+      host.remove();
+    }
   });
 });
