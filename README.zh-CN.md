@@ -12,7 +12,6 @@
 基于 CSS sticky 与 IntersectionObserver 的吸顶容器，支持偏移、层级、滚动容器与状态事件。
 
 - 分类：布局
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-sticky](https://github.com/UiloOrg/kit-sticky)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/sticky](https://uiloorg.github.io/kit/zh-CN/components/sticky)
 
