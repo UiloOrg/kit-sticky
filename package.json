@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-sticky",
   "version": "1.0.0",
-  "description": "Uilo 前端布局 USticky 吸顶",
+  "description": "USticky sticky positioning component for Uilo layout",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
