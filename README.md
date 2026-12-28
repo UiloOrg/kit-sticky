@@ -393,32 +393,32 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `offsetTop?` | `number \| string` | `0` | Offset from the top (numbers are px). |
-| `zIndex?` | `number` | `—` | Stacking order when stuck. |
-| `disabled?` | `boolean` | `false` | Whether sticky is disabled. |
-| `target?` | `string \| HTMLElement` | `—` | Scroll container selector or element; defaults to the viewport. |
-| `mode?` | `StickyMode` | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force sticky or fixed. |
+| Prop         | Type                    | Default  | Description                                                                                  |
+| ------------ | ----------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `offsetTop?` | `number \| string`      | `0`      | Offset from the top (numbers are px).                                                        |
+| `zIndex?`    | `number`                | `—`      | Stacking order when stuck.                                                                   |
+| `disabled?`  | `boolean`               | `false`  | Whether sticky is disabled.                                                                  |
+| `target?`    | `string \| HTMLElement` | `—`      | Scroll container selector or element; defaults to the viewport.                              |
+| `mode?`      | `StickyMode`            | `'auto'` | Sticky strategy: auto prefers CSS sticky and falls back to fixed; can force sticky or fixed. |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event    | Payload            | Description                           |
+| -------- | ------------------ | ------------------------------------- |
 | `change` | `[stuck: boolean]` | Emitted when the stuck state changes. |
 
 ### Exposed API
 
-| Method | Type | Description |
-| --- | --- | --- |
-| `stuck` | `boolean` | Whether currently stuck. |
-| `contentRef` | `HTMLElement \| null` | Content element. |
+| Method       | Type                  | Description              |
+| ------------ | --------------------- | ------------------------ |
+| `stuck`      | `boolean`             | Whether currently stuck. |
+| `contentRef` | `HTMLElement \| null` | Content element.         |
 
 ### Slots
 
-| Slot | Payload | Description |
-| --- | --- | --- |
-| `default` | — | Content. |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Content.    |
 
 ### Type definitions
 
@@ -427,5 +427,5 @@ const offsetC = computed(() => stickyA.value?.contentRef?.offsetHeight ?? 0);
 Sticky implementation mode.
 
 ```ts
-'auto' | 'sticky' | 'fixed'
+'auto' | 'sticky' | 'fixed';
 ```
