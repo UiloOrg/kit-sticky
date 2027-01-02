@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/sticky',
       category: { 'zh-CN': '布局', 'en-US': 'Layout' },
+      since: '1.0.1',
       examplesOrder: [
         'BasicDemo',
         'StatesDemo',
